@@ -1,0 +1,57 @@
+cd agents && python3 orchestrator.py History of coffee
+status=Status.COMPLETED total_s=133.5 order=['researcher', 'judge', 'content_builder']
+  researcher         32.8 s
+  judge              50.5 s  round=1 verdict=pass reply='{"status":"pass","feedback":"The provided findings offer a very strong, well-structured narrative covering the key histo'
+  content_builder    49.8 s
+
+# The Global Journey of Coffee: From Ethiopian Ritual to World Commodity
+
+## Module 1: Roots and Rituals – The Ethiopian Origins
+
+*   **Introduction to Coffee:** An overview of coffee as one of the world's most significant agricultural commodities, tracing its evolution over millennia.
+*   **The Cradle of Coffee:**
+    *   Tracing the wild coffee plant's origins back to **Ethiopia**.
+    *   Understanding the native environment and its importance to the plant's early survival.
+*   **Early Cultural Adoption in Yemen:**
+    *   The pivotal role of **Sufi Muslims** in the mid-15th century.
+    *   Coffee's initial function: A stimulant for staying alert during nighttime prayers and religious ceremonies.
+    *   The emergence of early coffee use as a religious and communal practice, setting the stage for its future.
+
+## Module 2: The Diffusion of Coffee – From Yemen to the World
+
+*   **The Yemeni Monopoly:**
+    *   Examining the importance of the port of **Mocha** as the world's primary gateway for coffee until the end of the 17th century.
+    *   How Yemen controlled the supply and initial distribution of the bean.
+*   **The Birth of Global Cultivation:**
+    *   **Java's Entry:** The 17th-century expansion of coffee cultivation into Southeast Asia.
+    *   **The American Expansion:** The journey beginning in the 18th century with **Gabriel de Clieu** introducing coffee seedlings to Martinique in 1720.
+    *   Tracing the spread across the Caribbean, including Saint-Domingue and Mexico.
+*   **Understanding Early Cultivation Dynamics (Future Deep Dive Area):**
+    *   *Self-Study Prompt:* Briefly explore the environmental factors that allowed specific coffee varieties (*C. arabica* vs. *C. robusta*) to thrive in different regions.
+
+## Module 3: Coffee as Culture – The Social Hubs of Europe
+
+*   **The Rise of the Coffeehouse:**
+    *   In-depth look at the emergence of coffeehouses in England during the 17th century.
+    *   Coffeehouses as vital social infrastructure:
+        *   **Intellectual Centers:** Spaces where scholars gathered to discuss science and mathematics.
+        *   **Political Forums:** Venues for public debates concerning government and civic matters.
+    *   **Social Dynamics:** Analyzing the specific social interactions and political rhetoric that developed directly from coffee consumption in major European cities like London and Paris.
+
+## Module 4: Colonial Economies and Global Trade
+
+*   **The Plantation System:**
+    *   **Economic Impact:** A deeper look into the role of European colonialism in establishing the plantation economies that fueled global coffee production.
+    *   How colonial powers dictated global coffee production routes and resource exploitation.
+*   **Mapping the Historical Trade Routes (Future Deep Dive Area):**
+    *   An exploration of historical maritime routes beyond the single port of Mocha, showing the geographical flow of the commodity across continents.
+
+## Module 5: The Modern Coffee Landscape
+
+*   **Shaping the Production Landscape:**
+    *   **The Brazilian Dominance:** Examining Brazil's historical and sustained role as the world's largest coffee producer.
+    *   **New Power Players:** Tracking the rise of other major producers since 1950, including Colombia, Ivory Coast, Ethiopia, and Vietnam.
+    *   **Key Coffee Varieties:** A comparison between *C. arabica* and *C. robusta* and their respective growing regions.
+*   **The Evolution of Coffee Quality:**
+    *   **The Third-Wave Coffee Movement (1999):** An exploration of the paradigm shift toward specialty coffee.
+    *   What defines the third wave: Emphasis on high quality, single-origin farms, and light roasting techniques.

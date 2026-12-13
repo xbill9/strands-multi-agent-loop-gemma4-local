@@ -1,0 +1,10 @@
+cd agents && AGENTS=local FAIL_JUDGE=1 python3 orchestrator.py Curling
+status=Status.COMPLETED total_s=118.5 order=['researcher', 'judge', 'researcher', 'judge', 'researcher', 'judge']
+  researcher         24.7 s
+  judge               5.9 s  round=1 verdict=fail reply='```json\n{"status": "fail", "feedback": "The original task provided a descriptive text about the sport of curling but did'
+  researcher          5.6 s
+  judge               2.0 s  round=2 verdict=fail reply='{"status": "fail", "feedback": "Add more detail on the rules."}'
+  researcher         71.2 s
+  judge               8.8 s  round=3 verdict=fail reply='{"status": "fail", "feedback": "Add more detail on the rules."}'
+
+(no course: the judge never passed the research)

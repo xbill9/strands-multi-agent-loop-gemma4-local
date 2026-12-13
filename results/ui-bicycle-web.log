@@ -1,0 +1,20 @@
+INFO:     Started server process [1299428]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8100 (Press CTRL+C to quit)
+INFO:     127.0.0.1:41562 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41574 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:41574 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:41574 - "POST /api/chat_stream HTTP/1.1" 200 OK
+INFO:httpx:HTTP Request: GET http://localhost:8101/.well-known/agent-card.json "HTTP/1.1 200 OK"
+INFO:a2a.client.card_resolver:Successfully fetched agent card data from http://localhost:8101/.well-known/agent-card.json: {'name': 'researcher', 'description': 'Gathers information on a topic using web search.', 'supportedInterfaces': [{'url': 'http://localhost:8101/', 'protocolBinding': 'JSONRPC'}], 'version': '0.0.1', 'capabilities': {'streaming': True}, 'defaultInputModes': ['text'], 'defaultOutputModes': ['text'], 'skills': [{'id': 'web_search', 'name': 'web_search', 'description': 'Search Wikipedia and return the lead section of the best-matching articles with their URLs.', 'tags': []}], 'preferredTransport': 'JSONRPC', 'protocolVersion': '0.3', 'url': 'http://localhost:8101/'}
+INFO:httpx:HTTP Request: POST http://localhost:8101/ "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://localhost:8102/.well-known/agent-card.json "HTTP/1.1 200 OK"
+INFO:a2a.client.card_resolver:Successfully fetched agent card data from http://localhost:8102/.well-known/agent-card.json: {'name': 'judge', 'description': 'Evaluates research findings for completeness and accuracy.', 'supportedInterfaces': [{'url': 'http://localhost:8102/', 'protocolBinding': 'JSONRPC'}], 'version': '0.0.1', 'capabilities': {'streaming': True}, 'defaultInputModes': ['text'], 'defaultOutputModes': ['text'], 'preferredTransport': 'JSONRPC', 'protocolVersion': '0.3', 'skills': [], 'url': 'http://localhost:8102/'}
+INFO:httpx:HTTP Request: POST http://localhost:8102/ "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://localhost:8103/.well-known/agent-card.json "HTTP/1.1 200 OK"
+INFO:a2a.client.card_resolver:Successfully fetched agent card data from http://localhost:8103/.well-known/agent-card.json: {'name': 'content_builder', 'description': 'Transforms research findings into a structured course.', 'supportedInterfaces': [{'url': 'http://localhost:8103/', 'protocolBinding': 'JSONRPC'}], 'version': '0.0.1', 'capabilities': {'streaming': True}, 'defaultInputModes': ['text'], 'defaultOutputModes': ['text'], 'preferredTransport': 'JSONRPC', 'protocolVersion': '0.3', 'skills': [], 'url': 'http://localhost:8103/'}
+INFO:httpx:HTTP Request: POST http://localhost:8103/ "HTTP/1.1 200 OK"
+INFO:app:rounds=1 course_chars=11064
+INFO:     127.0.0.1:41574 - "GET /course.html HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:41574 - "GET /style.css HTTP/1.1" 304 Not Modified
