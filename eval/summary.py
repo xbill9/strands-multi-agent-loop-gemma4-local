@@ -9,8 +9,8 @@ import sys
 
 path = sys.argv[1] if len(sys.argv) > 1 else "results/batch.jsonl"
 runs = [json.loads(line) for line in open(path)]
-env = {json.dumps(r["env"], sort_keys=True) for r in runs}
-print(f"runs: {len(runs)}  env: {', '.join(env)}")
+env = {", ".join(f"{k} {v}" for k, v in sorted(r["env"].items())) for r in runs}
+print(f"runs: {len(runs)}  env: {' | '.join(sorted(env))}")
 
 courses = [r for r in runs if r["course_chars"] > 0]
 rounds = [len(r["verdicts"]) for r in runs]
@@ -19,9 +19,10 @@ print(f"remote failures: {sum(1 for r in runs if r['remote_failures'])} of {len(
 print(f"rounds per run: {dict(sorted((k, rounds.count(k)) for k in set(rounds)))}")
 print(f"passed in round 1: {sum(1 for r in runs if r['verdicts'][:1] == ['pass'])} of {len(runs)}")
 judge_calls = [ok for r in runs for ok in r["judge_json"]]
-print(f"judge calls: {len(judge_calls)}, replies with a JSON verdict: {sum(judge_calls)}")
+print(f"judge replies with a JSON verdict: {sum(judge_calls)} of {len(judge_calls)}")
 verdicts = [v for r in runs for v in r["verdicts"]]
-print(f"verdicts: pass {verdicts.count('pass')}, fail {verdicts.count('fail')}, error {verdicts.count('error')}")
+n = len(verdicts)
+print(f"verdicts: pass {verdicts.count('pass')} of {n}, fail {verdicts.count('fail')} of {n}, error {verdicts.count('error')} of {n}")
 research_calls = sum(r["order"].count("researcher") for r in runs)
 searches = [len(r["searches"]) for r in runs]
 print(f"researcher calls: {research_calls}, web_search calls: {sum(searches)}, runs with no search: {searches.count(0)}")

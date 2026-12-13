@@ -31,7 +31,7 @@ https://github.com/xbill9/strands-multi-agent-loop-gemma4-local
 - 🟢 Serve each agent with Strands' `A2AServer` and run the loop as a Strands `Graph` of `A2AAgent` nodes.
 - 🟢 Give a structured-output agent a `structured_output_attempts` limit on a small local model.
 - ⚠️ Expect 1 to 7 minutes per course on a laptop CPU: 101.7 s for the fastest run and 391.7 s for the slowest.
-- ⚠️ Released Strands supports only a2a-sdk 0.3; A2A 1.x needs an unmerged pull request (Step 8).
+- ⚠️ Released Strands 1.69.0 requires an A2A SDK below 0.4.0; A2A 1.x needs an unmerged pull request (Step 8).
 
 ---
 
@@ -318,13 +318,13 @@ The ADK codelab's frontend runs unchanged. `app/main.py` runs the Strands graph 
 
 ```plaintext
 $ python3 eval/summary.py
-runs: 10  env: {"a2a-sdk": "1.3.1", "openai": "3.58.0", "strands-agents": "1.67.0+pr3923.cf4a4aa"}
+runs: 10  env: a2a-sdk 1.3.1, openai 3.58.0, strands-agents 1.67.0+pr3923.cf4a4aa
 course written: 8 of 10
 remote failures: 0 of 10
 rounds per run: {1: 3, 2: 2, 3: 5}
 passed in round 1: 3 of 10
-judge calls: 22, replies with a JSON verdict: 21
-verdicts: pass 8, fail 14, error 0
+judge replies with a JSON verdict: 21 of 22
+verdicts: pass 8 of 22, fail 14 of 22, error 0 of 22
 researcher calls: 22, web_search calls: 17, runs with no search: 1
 course has one H1 first: 8 of 8
 course H2 sections: min 3, max 7

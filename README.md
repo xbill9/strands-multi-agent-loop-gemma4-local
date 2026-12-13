@@ -31,21 +31,17 @@ make down; make stop
 
 ## Runs
 
-| Run | Path | Rounds | Researcher | Judge | Builder | Total | Course |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Curling | in process | 1 (pass) | 28.3 s | 24.5 s | 47.5 s | 100.6 s | yes |
-| History of coffee | A2A | 1 (pass) | 32.8 s | 50.5 s | 49.8 s | 133.5 s | yes |
-| Curling, always-fail judge | in process | 3 (fail, fail, fail) | 24.7, 5.6, 71.2 s | 5.9, 2.0, 8.8 s | not run | 118.5 s | none |
-| "Create a course about the history of the bicycle" | UI, A2A | 1 (pass) | | | | | 11,064 characters |
+`eval/run_batch.py` ran five topics twice each over A2A into `results/batch.jsonl`; `eval/summary.py` counts them (`docs/evidence/batch-summary.txt`):
 
-Outputs are in `results/`; the UI run's page is `docs/ui-bicycle-course.jpg`. The two in-process runs used released Strands 1.66.0; the A2A and UI runs used the PR build below.
+- 🟢 8 of 10 runs wrote a course; no A2A call failed.
+- 🟢 The judge passed on round 1 in 3 of 10 runs; 5 runs went to round 3. Its follow-up searches followed the judge's feedback.
+- ❌ "Create a course about the history of the bicycle" failed three rounds in both runs; in one the researcher made no search.
+- ⚠️ 21 of 22 judge replies were JSON; the attempt limit turns the other into a fail verdict instead of a failed call.
+- ⚠️ Median 244.8 s per run (101.7 to 391.7); 108.6 s for a run that passes on round 1.
 
-- 🟢 The whole loop runs on a laptop CPU, over A2A and in the original web UI, with no cloud account.
-- 🟢 The fail path stops after three rounds with no course; the researcher's second search followed the feedback (`curling`, then `rules of curling`).
-- ⚠️ On the bicycle topic the researcher wrote its findings without calling `web_search`, in both UI runs; on Curling and coffee it searched once.
-- ❌ Without a structured-output attempt limit, the judge failed one UI run outright.
+`make test-fail-a2a` (a judge that fails everything) stops after three rounds with no course in 84.4 s (`docs/evidence/test-fail-a2a.txt`). The dev.to draft is `docs/devto-strands-multi-agent-loop-gemma4-local.md`.
 
-Scope: one laptop, one model, default Gemma sampling, four topics run once each. These are single runs, not an eval.
+Scope: one laptop, one model, default Gemma sampling, ten runs on Strands `1.67.0+pr3923.cf4a4aa` and a2a-sdk 1.3.1.
 
 ## Strands version
 

@@ -1,1 +1,3 @@
+# stat -c %s of the GGUF, 2026-12-13
+env: none
 2620370912
