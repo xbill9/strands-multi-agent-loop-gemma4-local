@@ -1,0 +1,23 @@
+# strands-agents 1.67.0+pr3923.cf4a4aa, strands/event_loop/event_loop.py lines 442-463, read 2026-12-13
+    message: Message,
+    invocation_context: InvocationContext,
+) -> "BaseModel | None":
+    """Validate the text that ended the forced retry as structured output.
+
+    Returns ``None`` when the turn was not the forced retry, or when the retry failed under a
+    ``structured_output_attempts`` limit; the failure is then counted toward that limit.
+
+    Raises:
+        StructuredOutputException: If the forced retry failed and no ``structured_output_attempts``
+            limit applies.
+    """
+    if not structured_output_context.force_attempted:
+        return None
+    try:
+        return structured_output_context.result_from_text(message)
+    except StructuredOutputException:
+        if not invocation_context._has_limit("structured_output_attempts"):
+            raise
+        invocation_context._record_structured_output_failure()
+        logger.debug("structured output retry failed | counted toward the structured output attempt limit")
+        return None

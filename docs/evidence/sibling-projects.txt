@@ -1,0 +1,19 @@
+# README excerpts of the sibling projects, read 2026-12-13 (env: none)
+env: none
+## ~/multi-agent-loop/codelab-complete/agents/*/agent.py
+MODEL = "gemini-3-flash-preview"
+from google.adk.tools.google_search_tool import google_search
+MODEL = "gemini-3-flash-preview"
+    tools=[google_search],
+MODEL = "gemini-3-flash-preview"
+research_loop = LoopAgent(
+    max_iterations=3,
+- **Orchestrator:** calls each agent over A2A; every agent is its own Cloud Run service
+Deploy to Cloud Run with `./deploy.sh`, or follow step 12 of the codelab.
+## ~/strands-bedrock-research-loop/README.md
+- **Agents:** researcher, judge, content builder, each on Amazon Bedrock AgentCore Runtime,
+  using Amazon Nova 2 Lite. The researcher searches with Nova Web Grounding.
+## ~/strands-hello-world-gemma4-local/README.md
+| hello world (2 tools) | E2B | 180/200 | 16 | 19 | 18 | 20 | 20 | 20 | 20 | 17 | 14 | 16 | 0.94 |
+| hello world (2 tools) | E2B | 12 | 0 | 1 | 0 | 0 | 7 |
+| hello world (2 tools) | E2B | 12 | 0 | 1 | 0 | 0 | 7 |

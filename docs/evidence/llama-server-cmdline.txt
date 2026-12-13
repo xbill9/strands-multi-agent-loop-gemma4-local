@@ -1,0 +1,2 @@
+# 2026-12-13T16:01:10-05:00 running llama-server command line
+/home/xbill/llama.cpp-fc07d78/build-cpu/bin/llama-server -m /home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf --alias gemma-4-e2b --host 127.0.0.1 --port 8090 -ngl 0 -c 16384 -fa 1 -t 8 -tb 8 --parallel 1 --jinja --reasoning off --metrics --temp 1.0 --top-k 64 --top-p 0.95 

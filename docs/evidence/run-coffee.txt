@@ -1,0 +1,89 @@
+# 2026-12-13T15:57:32-05:00 strands-agents 1.67.0+pr3923.cf4a4aa a2a-sdk 1.3.1
+$ make run TOPIC="History of coffee"
+cd agents && python3 orchestrator.py History of coffee
+status=Status.COMPLETED total_s=124.4 order=['researcher', 'judge', 'content_builder']
+  researcher         39.2 s
+  judge              16.1 s  round=1 verdict=pass reply='{"status":"pass","feedback":"The provided research summary is comprehensive, well-structured, and covers the essential c'
+  content_builder    68.8 s
+
+# The Global Journey of Coffee: From Ethiopian Origins to Specialty Brews
+
+## Table of Contents
+
+*   **Module 1: The Roots of Coffee – Origin and Early Consumption**
+    *   The Birthplace: Coffee in Ethiopia
+    *   The Yemeni Gateway: Coffee as a Religious Stimulant
+*   **Module 2: The Great Spread – Cultivation and Global Domination**
+    *   Early Expansion to the New World
+    *   Cultivation in Asia: The Case of Java
+    *   The Columbian Exchange and Global Import
+*   **Module 3: Coffee as Culture – The Rise of the Coffeehouse**
+    *   The European Coffeehouse: Hubs of Intellectual Exchange
+    *   Social Discourse and Political Debates
+*   **Module 4: The Modern Era – Production, Varieties, and Specialty Coffee**
+    *   Brazil's Reign and Diversification of Production
+    *   The Science of Coffee: *Coffea arabica* vs. *Coffea robusta*
+    *   The Third Wave: Defining Modern Specialty Coffee
+*   **Module 5: Conclusion – Coffee's Enduring Legacy**
+
+---
+
+## Module 1: The Roots of Coffee – Origin and Early Consumption
+
+This module explores the foundational stages of coffee, tracing its initial discovery in its native land and its crucial role in early religious and social life.
+
+### The Birthplace: Coffee in Ethiopia
+*   **Wild Origins:** The history of coffee begins with wild coffee plants believed to have originated in Ethiopia. This establishes the plant's natural habitat before human cultivation.
+
+### The Yemeni Gateway: Coffee as a Religious Stimulant
+*   **15th-Century Development:** The preparation and consumption of coffee as a beverage developed significantly in Yemen.
+*   **Sufi Use:** Sufi Muslims utilized coffee primarily to maintain alertness during nighttime prayers and religious ceremonies, highlighting its early spiritual significance.
+*   **Mocha's Role:** The Yemeni port of Mocha served as the world’s exclusive gateway for coffee up until the end of the 17th century, making it the critical hub for its early trade.
+
+## Module 2: The Great Spread – Cultivation and Global Domination
+
+This module details the pivotal stages when coffee moved from a regional beverage to a worldwide agricultural commodity, involving complex international cultivation efforts.
+
+### Early Expansion to the New World
+*   **Introduction to the Americas:** The spread of cultivation into the New World is documented by events such as the introduction of coffee seedlings in Martinique in 1720 by Gabriel de Clieu.
+*   **Caribbean Growth:** From the initial introduction, coffee cultivation rapidly expanded across Caribbean islands, including Saint-Domingue and eventually reaching regions like Mexico.
+
+### Cultivation in Asia: The Case of Java
+*   **17th-Century Beginnings:** Cultivation efforts also commenced in Java during the 17th century, adding another significant geographical center to the nascent global production network.
+
+### The Columbian Exchange and Global Import
+*   **Shift in Production Center:** By the conclusion of the 17th century, the global supply of coffee was heavily concentrated, with the majority of coffee being imported from Yemen.
+
+## Module 3: Coffee as Culture – The Rise of the Coffeehouse
+
+This section examines how coffee transcended its role as a mere stimulant to become a central pillar of European intellectual and social life.
+
+### The European Coffeehouse: Hubs of Intellectual Exchange
+*   **17th-Century Social Spaces:** Coffee gained profound social and cultural importance in Europe, particularly through the development of the coffeehouse in England.
+*   **Intellectual Gathering:** These establishments functioned as vital gathering places where scholars engaged in deep intellectual exchange, debating mathematics and the sciences in locations such as Oxford.
+
+### Social Discourse and Political Debates
+*   **Public Arena:** Coffeehouses in major cities like London evolved into essential venues for public discourse, providing forums for political debates regarding governance and societal issues.
+
+## Module 4: The Modern Era – Production, Varieties, and Specialty Coffee
+
+The final module covers the evolution of coffee production over centuries, focusing on modern agricultural dominance, bean science, and the current high-end coffee movement.
+
+### Brazil's Reign and Diversification of Production
+*   **The Largest Producer:** In the 19th century, Brazil established itself as the world's largest coffee producer, a status it has successfully maintained.
+*   **Emerging Giants:** Since the mid-20th century, the landscape has diversified with the emergence of major producers in countries such as Colombia, Ivory Coast, Ethiopia, and Vietnam, with Vietnam eventually surpassing Colombia as the second-largest producer in 1999.
+
+### The Science of Coffee: *Coffea arabica* vs. *Coffea robusta*
+*   **Key Varieties:** Understanding coffee production requires knowing the main species:
+    *   ***Coffea arabica***: Known for its higher quality and aromatic complexity.
+    *   ***Coffea robusta***: Often favored for its hardiness and resilience in cultivation.
+
+### The Third Wave: Defining Modern Specialty Coffee
+*   **A New Movement:** In the late 20th and early 21st centuries, the "third-wave coffee" movement gained prominence, especially in the United States.
+*   **Emphasis on Quality:** This movement shifts focus toward:
+    *   Higher quality, single-origin farms.
+    *   Light roasting techniques to accentuate the distinctive natural flavors of the beans.
+
+## Module 5: Conclusion – Coffee's Enduring Legacy
+
+Coffee has successfully transitioned across millennia—from a religious necessity in Yemen, through centuries of cultural exchange in Europe, to its current status as a complex global commodity and a revered specialty beverage. Its journey is a powerful example of how a simple product can become deeply woven into human history, culture, and global trade.

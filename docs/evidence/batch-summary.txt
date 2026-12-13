@@ -1,0 +1,27 @@
+runs: 10  env: {"a2a-sdk": "1.3.1", "openai": "3.58.0", "strands-agents": "1.67.0+pr3923.cf4a4aa"}
+course written: 8 of 10
+remote failures: 0 of 10
+rounds per run: {1: 3, 2: 2, 3: 5}
+passed in round 1: 3 of 10
+judge calls: 22, replies with a JSON verdict: 21
+verdicts: pass 8, fail 14, error 0
+researcher calls: 22, web_search calls: 17, runs with no search: 1
+course has one H1 first: 8 of 8
+course H2 sections: min 3, max 7
+course characters: min 4692, median 5242.5, max 6647
+total s per run: min 101.7, median 244.8, max 391.7
+researcher s per call: n 22, min 16.4, median 41.3, max 144.9
+judge s per call: n 22, min 8.9, median 26.9, max 54.8
+content_builder s per call: n 8, min 51.2, median 57.9, max 86.7
+total s, one-round runs with a course: n 3, median 108.6
+per run:
+  Curling                                          rep 1   101.7 s  verdicts ['pass']  json [True]  searches ["'curling'"]  course 4692
+  History of coffee                                rep 1   277.4 s  verdicts ['fail', 'fail', 'pass']  json [True, True, True]  searches ["'history of coffee'", "'transition from Sufi use to commercial cultivation of coffee and early trade routes'"]  course 6647
+  Create a course about the history of the bicycle rep 1   260.9 s  verdicts ['fail', 'fail', 'fail']  json [True, True, True]  searches []  course 0
+  Photosynthesis                                   rep 1   108.6 s  verdicts ['pass']  json [True]  searches ["'photosynthesis'"]  course 5401
+  The Roman Empire                                 rep 1   391.7 s  verdicts ['fail', 'fail', 'pass']  json [True, True, True]  searches ["'Roman Empire'", "'specific achievements of the Pax Romana in Roman law engineering infrastructure'", "'legal achievements of the Pax Romana and specific engineering projects'"]  course 6021
+  Curling                                          rep 2   228.8 s  verdicts ['fail', 'fail', 'pass']  json [True, False, True]  searches ["'what is curling'"]  course 4784
+  History of coffee                                rep 2   184.1 s  verdicts ['fail', 'pass']  json [True, True]  searches ["'history of coffee'", "'socio-political environment of 17th-century Europe rise of coffeehouse culture'"]  course 5084
+  Create a course about the history of the bicycle rep 2   338.3 s  verdicts ['fail', 'fail', 'fail']  json [True, True, True]  searches ["'history of the bicycle geographic reception France Britain America case studies'", "'comparative reception of bicycle in France Britain America history'", "'case study bicycle adoption France Britain America history'", "'patent drawings 1880s bicycle safety bicycle diamond frame'", "'patent drawings 1880s bicycle safety bicycle diamond frame'"]  course 0
+  Photosynthesis                                   rep 2   294.0 s  verdicts ['fail', 'pass']  json [True, True]  searches ["'photosynthesis'"]  course 5872
+  The Roman Empire                                 rep 2   116.6 s  verdicts ['pass']  json [True]  searches ["'The Roman Empire'"]  course 5024

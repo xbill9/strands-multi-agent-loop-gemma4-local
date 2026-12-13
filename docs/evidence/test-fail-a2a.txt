@@ -1,0 +1,14 @@
+# 2026-12-13T15:55:52-05:00 strands-agents 1.67.0+pr3923.cf4a4aa a2a-sdk 1.3.1
+$ make test-fail-a2a
+infra/local.sh up stub
+UI: http://localhost:8100
+cd agents && JUDGE_URL=http://localhost:8112/ python3 orchestrator.py Curling
+status=Status.COMPLETED total_s=84.4 order=['researcher', 'judge', 'researcher', 'judge', 'researcher', 'judge']
+  researcher         35.9 s
+  judge               8.1 s  round=1 verdict=fail reply='{"status": "fail", "feedback": "Add more detail on the rules."}'
+  researcher         14.2 s
+  judge               4.3 s  round=2 verdict=fail reply='```json\n{\n"status": "fail",\n"feedback": "Add more detail on the rules."\n}\n```'
+  researcher         17.0 s
+  judge               4.6 s  round=3 verdict=fail reply='{"status": "fail", "feedback": "Add more detail on the rules."}'
+
+(no course: the judge never passed the research)

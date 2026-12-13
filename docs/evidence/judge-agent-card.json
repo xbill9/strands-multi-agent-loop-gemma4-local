@@ -1,0 +1,24 @@
+{
+    "name": "judge",
+    "description": "Evaluates research findings for completeness and accuracy.",
+    "supportedInterfaces": [
+        {
+            "url": "http://localhost:8102/",
+            "protocolBinding": "JSONRPC"
+        }
+    ],
+    "version": "0.0.1",
+    "capabilities": {
+        "streaming": true
+    },
+    "defaultInputModes": [
+        "text"
+    ],
+    "defaultOutputModes": [
+        "text"
+    ],
+    "preferredTransport": "JSONRPC",
+    "protocolVersion": "0.3",
+    "skills": [],
+    "url": "http://localhost:8102/"
+}

@@ -1,0 +1,19 @@
+# 2026-12-13T15:59:43-05:00 web_search('curling') called directly, first 12 lines and the source list
+## Curling
+https://en.wikipedia.org/wiki/Curling
+Curling is a sport in which players slide stones on a sheet of ice towards a target area that is segmented into four concentric circles. It is related to bowls, boules, and shuffleboard. Two teams, each with four players, take turns sliding heavy, polished granite stones, also called rocks, across the ice curling sheet towards the house, a circular target marked on the ice. Each team has eight stones, with each player throwing two. The goal is to accumulate the highest score for a game; points are scored for the stones resting closest to the centre of the house at the conclusion of each end, which is completed when both teams have thrown all of their stones once. A game usually consists of eight or ten ends.
+The player throwing the stone creates a curved trajectory, known as "curl", by gently rotating the stone as they release it. The stone's path can also be influenced by two sweepers using brooms or brushes, who move alongside it and sweep the ice in its path. Sweeping reduces friction, allowing the stone to travel farther and in a straighter line, with less curl. This is known as the Thin Film Model, where the created friction makes a smoother path for the rock to travel down. Since sweeping causes a rock to go farther and curl less, strategy and teamwork play a crucial role in selecting the optimal path and final placement of the stone, and the skill of the players determines how accurately the stone follows the intended course.
+
+## World Curling Championships
+https://en.wikipedia.org/wiki/World_Curling_Championships
+The World Curling Championships are the annual world championships for curling, organized by the World Curling Federation and contested by national championship teams. There are men's, women's and mixed doubles championships, as well as men's and women's versions of junior and senior championships. There is also a world championship for wheelchair curling. The men's championship started in 1959, while the women's started in 1979. The mixed doubles championship was started in 2008. Since 2005, the men's and women's championships have been held in different venues, with Canada hosting one of the two championships every year: the men's championship in odd years, and the women's championship in even years. Canada has dominated both the men's and women's championships since their inception, although Switzerland, Sweden, Denmark, Germany (West Germany), Scotland, the United States, Norway and China have all won at least one championship.
+
+## Curling (disambiguation)
+https://en.wikipedia.org/wiki/Curling_(disambiguation)
+Curling is a team sport involving moving stones across ice.
+...
+Sources:
+- https://en.wikipedia.org/wiki/Curling
+- https://en.wikipedia.org/wiki/World_Curling_Championships
+- https://en.wikipedia.org/wiki/Curling_(disambiguation)
+- https://en.wikipedia.org/wiki/Grand_Slam_of_Curling

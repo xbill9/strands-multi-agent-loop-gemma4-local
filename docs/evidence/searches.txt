@@ -1,0 +1,13 @@
+# web_search log lines from the 10-run batch (results/batch.jsonl records the same queries)
+Curling 1 ["'curling'"]
+History of coffee 1 ["'history of coffee'", "'transition from Sufi use to commercial cultivation of coffee and early trade routes'"]
+Create a course about the history of the bicycle 1 []
+Photosynthesis 1 ["'photosynthesis'"]
+The Roman Empire 1 ["'Roman Empire'", "'specific achievements of the Pax Romana in Roman law engineering infrastructure'", "'legal achievements of the Pax Romana and specific engineering projects'"]
+Curling 2 ["'what is curling'"]
+History of coffee 2 ["'history of coffee'", "'socio-political environment of 17th-century Europe rise of coffeehouse culture'"]
+Create a course about the history of the bicycle 2 ["'history of the bicycle geographic reception France Britain America case studies'", "'comparative reception of bicycle in France Britain America history'", "'case study bicycle adoption France Britain America history'", "'patent drawings 1880s bicycle safety bicycle diamond frame'", "'patent drawings 1880s bicycle safety bicycle diamond frame'"]
+Photosynthesis 2 ["'photosynthesis'"]
+The Roman Empire 2 ["'The Roman Empire'"]
+# researcher.log after the coffee terminal run
+INFO:researcher:web_search query='history of coffee' pages=4 secs=0.5

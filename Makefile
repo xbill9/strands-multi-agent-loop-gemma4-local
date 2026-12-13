@@ -1,5 +1,5 @@
 # The multi-agent-loop course creator on Strands Agents, against Gemma 4 E2B on this laptop's CPU (llama.cpp).
-.PHONY: all help install serve stop local local-inproc down run run-inproc test test-fail lint format clean
+.PHONY: all help install serve stop local local-inproc down run run-inproc test test-fail test-fail-a2a lint format clean
 
 TOPIC ?= Curling
 # Strands with A2A 1.x (strands-agents/harness-sdk PR #3923, head on 2026-12-13), built from a git commit. The
@@ -19,6 +19,7 @@ help:
 	@echo "make run-inproc    one run in the terminal, agents in process"
 	@echo "make test          offline tests"
 	@echo "make test-fail     fail path: a judge that always fails; loop stops after 3 rounds (in process)"
+	@echo "make test-fail-a2a the same over A2A, with the stand-in judge on :8112 (needs make serve)"
 	@echo "make lint | format | clean"
 
 install:
@@ -53,6 +54,10 @@ test:
 
 test-fail:
 	cd agents && AGENTS=local FAIL_JUDGE=1 python3 orchestrator.py $(TOPIC)
+
+test-fail-a2a:
+	infra/local.sh up stub
+	cd agents && JUDGE_URL=http://localhost:8112/ python3 orchestrator.py $(TOPIC)
 
 lint:
 	ruff check agents app tests

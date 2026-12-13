@@ -1,0 +1,11 @@
+python3 -m unittest discover -s tests -v
+test_empty (test_offline.Pages.test_empty) ... ok
+test_order_and_sources (test_offline.Pages.test_order_and_sources) ... ok
+test_json (test_offline.Verdict.test_json) ... ok
+test_remote_failure_is_error (test_offline.Verdict.test_remote_failure_is_error) ... ok
+test_unreadable_is_fail (test_offline.Verdict.test_unreadable_is_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
