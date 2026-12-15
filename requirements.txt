@@ -18,3 +18,4 @@ starlette
 typing-extensions
 uvicorn
 watchdog
+pillow  # docs/make_cover.py only

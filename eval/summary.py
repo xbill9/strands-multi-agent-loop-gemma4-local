@@ -8,7 +8,8 @@ import statistics
 import sys
 
 path = sys.argv[1] if len(sys.argv) > 1 else "results/batch.jsonl"
-runs = [json.loads(line) for line in open(path)]
+with open(path) as fh:
+    runs = [json.loads(line) for line in fh]
 env = {", ".join(f"{k} {v}" for k, v in sorted(r["env"].items())) for r in runs}
 print(f"runs: {len(runs)}  env: {' | '.join(sorted(env))}")
 
