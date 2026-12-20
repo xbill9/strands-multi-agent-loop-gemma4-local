@@ -1,5 +1,6 @@
 devto-aws = https://dev.to/aws-builders/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu-5fd0
 builder = https://builder.aws.com/content/3Njw6mWBFTKu3HkaCApgVpuuSfD/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu
-medium = SKIP
+medium = https://xbill999.medium.com/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu-e091fae6774f
+substack = https://xbill9.substack.com/p/the-adk-course-creator-on-strands
 linkedin = SKIP
 repo = https://github.com/xbill9/strands-multi-agent-loop-gemma4-local

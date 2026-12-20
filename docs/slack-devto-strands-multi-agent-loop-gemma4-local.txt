@@ -4,6 +4,12 @@ In 10 runs over five topics it wrote a course 8 times, at a median of 244.8 seco
 Builder Center Article is here:
 https://builder.aws.com/content/3Njw6mWBFTKu3HkaCApgVpuuSfD/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu
 
+Medium is here:
+https://xbill999.medium.com/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu-e091fae6774f
+
+Substack is here:
+https://xbill9.substack.com/p/the-adk-course-creator-on-strands
+
 Dev.to is here:
 https://dev.to/aws-builders/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu-5fd0
 
