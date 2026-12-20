@@ -4,3 +4,4 @@ medium = https://xbill999.medium.com/the-adk-course-creator-on-strands-agents-an
 substack = https://xbill9.substack.com/p/the-adk-course-creator-on-strands
 linkedin = SKIP
 repo = https://github.com/xbill9/strands-multi-agent-loop-gemma4-local
+slack = https://aws-communitybuilders.slack.com/archives/C08B56GB1RT/p1797774130251779
