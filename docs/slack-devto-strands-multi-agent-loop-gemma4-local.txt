@@ -1,0 +1,10 @@
+The four-agent course creator from the ADK multi-agent codelab, ported to Strands Agents and running entirely on a laptop CPU: three Strands agents talking A2A, a Strands graph running the research loop, and Gemma 4 E2B served by llama.cpp with no GPU, no cloud account and no API key.
+In 10 runs over five topics it wrote a course 8 times, at a median of 244.8 seconds per run. The judge sent the research back in 14 of its 22 verdicts.
+
+Builder Center Article is here:
+https://builder.aws.com/content/3Njw6mWBFTKu3HkaCApgVpuuSfD/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu
+
+Dev.to is here:
+https://dev.to/aws-builders/the-adk-course-creator-on-strands-agents-and-gemma-4-on-a-laptop-cpu-5fd0
+
+#StrandsAgents #A2A #Gemma4 #AgenticAI
