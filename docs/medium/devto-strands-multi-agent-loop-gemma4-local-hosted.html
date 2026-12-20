@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The ADK Course Creator on Strands Agents and Gemma 4, on a Laptop CPU</title>
+  <meta name="description" content="The multi-agent-loop course creator (researcher, judge, content builder, up to three rounds) ported to Strands Agents over A2A, against Gemma 4 E2B served by llama.cpp on an i7-1360P with no GPU. 8 of 10 runs wrote a course, at a median of 244.8 seconds per run." />
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+    body{font-family:-apple-system,'Segoe UI',Roboto,'Liberation Sans',Arial,sans-serif;
+         font-size:18px;line-height:1.58;max-width:42em;color:#242424;}
+    h1,h2,h3,h4{font-weight:700;line-height:1.25;margin-top:1.8em;}
+    h4{font-size:1.25em;}
+    img{max-width:100%;height:auto;display:block;margin:1.6em 0;}
+    pre{background:#f7f7f7;border:1px solid #e6e6e6;border-radius:4px;
+        padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.45;}
+    code{font-family:'Liberation Mono',Menlo,Consolas,monospace;}
+    :not(pre)>code{background:#f2f2f2;padding:1px 5px;border-radius:3px;font-size:.9em;}
+    blockquote{border-left:3px solid #ddd;margin-left:0;padding-left:1em;color:#555;}
+    hr{border:0;border-top:1px solid #e6e6e6;margin:2.4em 0;}
+  </style>
+</head>
+<body>
+<p>The four-agent course creator from the ADK multi-agent codelab runs
+end to end on a laptop CPU: three Strands Agents servers talking A2A, a
+Strands graph running the research loop, and Gemma 4 E2B served by
+llama.cpp on an i7-1360P with no GPU. In 10 runs over five topics it
+wrote a course 8 times, at a median of 244.8 seconds per run.</p>
+<figure><img src="https://raw.githubusercontent.com/xbill9/strands-multi-agent-loop-gemma4-local/main/docs/medium/img/devto-cover.d52c81b6.jpg" alt="The ADK Course Creator on Strands Agents and Gemma 4, on a Laptop CPU" /></figure>
+<p>The researcher searches Wikipedia, a judge passes or fails the
+research up to three times, and a content builder writes the course. The
+original ADK web app drives it unchanged. No cloud account and no API
+key.</p>
+<p>This article provides a step by step guide to porting the ADK
+multi-agent loop to Strands Agents with A2A 1.x, against a local Gemma 4
+E2B on a laptop CPU, then running it ten times and counting what each
+agent did.</p>
+<p><a
+href="https://github.com/xbill9/strands-multi-agent-loop-gemma4-local">https://github.com/xbill9/strands-multi-agent-loop-gemma4-local</a></p>
+<hr />
+<h4 id="the-findings">The Findings</h4>
+<p><strong>The loop works on a 2B model with no GPU.</strong> 8 of 10
+runs ended with a course, every one starting with a single
+<code>#</code> title and holding 3 to 7 <code>##</code> sections, as the
+content builder's instruction asks. No A2A call failed in the ten
+runs.</p>
+<p><strong>The judge does real work.</strong> It passed the research on
+the first round in 3 of 10 runs; 5 runs went to the third round. Its 14
+fail verdicts sent the researcher back with feedback, and the
+researcher's follow-up searches followed it, for example
+<code>'specific achievements of the Pax Romana in Roman law engineering infrastructure'</code>.</p>
+<p><strong>One topic never passed.</strong> "Create a course about the
+history of the bicycle" failed three rounds in both of its runs, so no
+course. In one of them the researcher made no search at all and wrote
+its findings from the model alone.</p>
+<p><strong>Structured output needs an attempt limit on E2B.</strong> 21
+of 22 judge replies came back as a JSON verdict. Without a limit,
+Strands raises <code>StructuredOutputException</code> when the model
+answers in prose after the schema tool is forced, and the A2A call
+fails. With <code>structured_output_attempts</code> set, the judge
+returns its text and the orchestrator reads it as a fail, the way ADK's
+<code>EscalationChecker</code> did.</p>
+<p><strong>What to do with it.</strong></p>
+<ul>
+<li>🟢 Serve each agent with Strands' <code>A2AServer</code> and run the
+loop as a Strands <code>Graph</code> of <code>A2AAgent</code>
+nodes.</li>
+<li>🟢 Give a structured-output agent a
+<code>structured_output_attempts</code> limit on a small local
+model.</li>
+<li>⚠️ Expect 1 to 7 minutes per course on a laptop CPU: 101.7 s for the
+fastest run and 391.7 s for the slowest.</li>
+<li>⚠️ Released Strands 1.69.0 requires an A2A SDK below 0.4.0; A2A 1.x
+needs an unmerged pull request (Step 8).</li>
+</ul>
+<hr />
+<h4 id="at-this-point-you-should-have">At This Point You Should
+Have…</h4>
+<ul>
+<li>A Linux machine with 15 GiB of memory; here a Lenovo Yoga 9 with an
+i7-1360P and no discrete GPU</li>
+<li>llama.cpp built for the CPU (<code>-DGGML_CUDA=OFF</code>)</li>
+<li><code>python3</code> 3.14 with <code>a2a-sdk</code> 1.3.1</li>
+<li>The exact Q4_0 Gemma 4 E2B GGUF from Hugging Face (Step 2)</li>
+<li>A clone of <a
+href="https://github.com/xbill9/strands-multi-agent-loop-gemma4-local">strands-multi-agent-loop-gemma4-local</a></li>
+</ul>
+<hr />
+<h4 id="step-1--the-machine">Step 1 — The Machine</h4>
+<p>Every version recorded on the machine at run time:</p>
+<pre class="plaintext"><code>$ cat docs/evidence/host.txt
+python 3.14.7
+a2a-sdk                                        1.3.1
+fastapi                                        0.168.0
+httpx                                          0.29.0
+openai                                         3.58.0
+strands-agents                                 1.67.0+pr3923.cf4a4aa
+uvicorn                                        0.56.0
+llama-server fc07d781e MODEL_PATH=/home/xbill/models/gemma-4-E2B-it-qat-q4_0-exact-v2/gemma-4-E2B-it-q4_0-exact.gguf
+Model name:                              13th Gen Intel(R) Core(TM) i7-1360P</code></pre>
+<hr />
+<h4 id="step-2--the-model">Step 2 — The Model</h4>
+<p><a
+href="https://huggingface.co/xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf">xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf</a>
+holds Google's QAT Q4_0 weights for Gemma 4 E2B, repacked into a GGUF on
+their trained 4-bit grid with both embedding tables at Q4_0 as well. The
+file is 2,620,370,912 bytes.</p>
+<pre class="bash"><code>hf download xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf --local-dir ~/models/gemma-4-E2B-it-qat-q4_0-exact-v2</code></pre>
+<hr />
+<h4 id="step-3--serving-it-with-llamacpp">Step 3 — Serving It With
+llama.cpp</h4>
+<p><code>serve.sh</code> starts <code>llama-server</code> on port 8090
+with no GPU layers, a 16,384-token context, Gemma 4's sampling settings
+as server defaults (temperature 1.0, top-k 64, top-p 0.95) and thinking
+off:</p>
+<pre class="bash"><code>llama-server -m gemma-4-E2B-it-q4_0-exact.gguf --alias gemma-4-e2b \
+  --host 127.0.0.1 --port 8090 -ngl 0 -c 16384 -fa 1 -t 8 -tb 8 --parallel 1 \
+  --jinja --reasoning off --metrics --temp 1.0 --top-k 64 --top-p 0.95</code></pre>
+<p><code>make serve</code> starts it in the background and waits for
+<code>/health</code>. The three agents share this one server, one
+request at a time; the loop calls them one after another, so nothing
+waits on a slot.</p>
+<hr />
+<h4 id="step-4--pointing-strands-at-the-server">Step 4 — Pointing
+Strands at the Server</h4>
+<p>Every agent builds its model the same way. Strands'
+<code>OpenAIModel</code> takes the OpenAI client's arguments, so a
+<code>base_url</code> sends it to llama-server. The subclass asks again,
+up to twice, when a turn comes back with no text and no tool call, which
+Gemma 4 E2B sometimes returns after a tool result (<a
+href="https://github.com/xbill9/strands-hello-world-gemma4-local">the
+hello world eval</a> counted 12 in 200 runs without it):</p>
+<pre class="python"><code>class RetryEmptyOpenAIModel(OpenAIModel):
+    async def stream(self, *args, **kwargs):
+        tries = 3 if os.environ.get(&quot;GEMMA_RETRY_EMPTY&quot;, &quot;1&quot;) == &quot;1&quot; else 1
+        for attempt in range(tries):
+            events = [e async for e in super().stream(*args, **kwargs)]
+            said = any(
+                (e.get(&quot;contentBlockDelta&quot;, {}).get(&quot;delta&quot;, {}).get(&quot;text&quot;) or &quot;&quot;).strip()
+                or &quot;toolUse&quot; in e.get(&quot;contentBlockStart&quot;, {}).get(&quot;start&quot;, {})
+                for e in events
+            )
+            if said or attempt == tries - 1:
+                for e in events:
+                    yield e
+                return
+ 
+ 
+def model() -&gt; OpenAIModel:
+    return RetryEmptyOpenAIModel(
+        client_args={&quot;base_url&quot;: API, &quot;api_key&quot;: &quot;local&quot;},  # llama-server checks no key; the client needs one
+        model_id=MODEL_ID,
+        params={&quot;max_tokens&quot;: MAX_TOKENS},
+    )</code></pre>
+<p><code>max_tokens</code> is 4,096, enough for a whole course. The
+system prompts are the ADK codelab's, word for word.</p>
+<hr />
+<h4 id="step-5--the-researchers-search-tool">Step 5 — The Researcher's
+Search Tool</h4>
+<p>ADK's researcher uses <code>google_search</code>, a Gemini
+server-side tool. Here the researcher gets a plain Strands tool that
+queries the Wikipedia API, which needs no key, and returns the lead
+section of the top four articles with their URLs:</p>
+<pre class="python"><code>@tool
+def web_search(query: str) -&gt; str:
+    &quot;&quot;&quot;Search Wikipedia and return the lead section of the best-matching articles with their URLs.
+ 
+    Args:
+        query: What to look up.
+    &quot;&quot;&quot;
+    r = httpx.get(
+        WIKI,
+        params={&quot;action&quot;: &quot;query&quot;, &quot;format&quot;: &quot;json&quot;, &quot;formatversion&quot;: 2, &quot;generator&quot;: &quot;search&quot;,
+                &quot;gsrsearch&quot;: query, &quot;gsrlimit&quot;: PAGES, &quot;prop&quot;: &quot;extracts|info&quot;, &quot;inprop&quot;: &quot;url&quot;,
+                &quot;exintro&quot;: 1, &quot;explaintext&quot;: 1, &quot;exlimit&quot;: PAGES},
+        headers={&quot;User-Agent&quot;: &quot;strands-gemma4-research-loop/0.1&quot;},
+        timeout=30,
+    )
+    r.raise_for_status()
+    return format_pages(r.json().get(&quot;query&quot;, {}).get(&quot;pages&quot;, []))</code></pre>
+<p>What the model reads back for <code>curling</code>:</p>
+<pre class="plaintext"><code>## Curling
+https://en.wikipedia.org/wiki/Curling
+Curling is a sport in which players slide stones on a sheet of ice towards a target area that is segmented into four concentric circles. ...
+ 
+## World Curling Championships
+https://en.wikipedia.org/wiki/World_Curling_Championships
+...
+Sources:
+- https://en.wikipedia.org/wiki/Curling
+- https://en.wikipedia.org/wiki/World_Curling_Championships
+- https://en.wikipedia.org/wiki/Curling_(disambiguation)
+- https://en.wikipedia.org/wiki/Grand_Slam_of_Curling</code></pre>
+<p>The search takes about half a second; the time goes to the model
+reading the result.</p>
+<hr />
+<h4 id="step-6--the-judge-and-its-schema">Step 6 — The Judge and Its
+Schema</h4>
+<p>The judge keeps ADK's <code>JudgeFeedback</code> Pydantic model,
+passed to Strands as <code>structured_output_model</code>. Strands
+offers the schema as a tool; when the model ends a turn without calling
+it, Strands forces the tool and asks again. If the forced turn still
+comes back as prose and no limit is set, Strands raises:</p>
+<pre class="plaintext"><code>strands.types.exceptions.StructuredOutputException: The model did not produce structured output: it neither called the structured output tool nor returned a JSON object.</code></pre>
+<p>Inside an A2A server that exception fails the call. A
+<code>structured_output_attempts</code> limit turns it into a normal
+reply: at the limit the agent stops with the model's text.
+<code>limits</code> is an argument of each call, and the A2A executor
+and the graph make the calls, so the judge is an <code>Agent</code>
+subclass that supplies it:</p>
+<pre class="python"><code>ATTEMPTS = int(os.environ.get(&quot;JUDGE_ATTEMPTS&quot;, &quot;3&quot;))
+ 
+ 
+class JudgeAgent(Agent):
+    def stream_async(self, *args, limits=None, **kwargs):
+        return super().stream_async(*args, limits=limits or {&quot;structured_output_attempts&quot;: ATTEMPTS}, **kwargs)</code></pre>
+<p>In the ten runs, one judge reply of 22 arrived as text, beginning
+<code>status='fail'</code> in Python's repr style. The orchestrator
+found no JSON verdict in it and counted it as a fail.</p>
+<hr />
+<h4 id="step-7--each-agent-on-its-own-a2a-server">Step 7 — Each Agent on
+Its Own A2A Server</h4>
+<p>Each agent file ends with <code>serve(agent, port)</code>, which
+wraps it in Strands' <code>A2AServer</code> and adds a
+<code>/ping</code> health check:</p>
+<pre class="python"><code>def serve(agent: Agent, port: int) -&gt; None:
+    import uvicorn
+    from strands.multiagent.a2a import A2AServer
+ 
+    public_url = os.environ.get(&quot;PUBLIC_URL&quot;, f&quot;http://localhost:{port}/&quot;)
+    server = A2AServer(agent=agent, host=&quot;127.0.0.1&quot;, port=port, http_url=public_url, serve_at_root=True)
+    app = server.to_fastapi_app()
+ 
+    @app.get(&quot;/ping&quot;)
+    def ping():
+        return {&quot;status&quot;: &quot;Healthy&quot;}
+ 
+    uvicorn.run(app, host=&quot;127.0.0.1&quot;, port=port)</code></pre>
+<p>The researcher listens on 8101, the judge on 8102 and the content
+builder on 8103. <code>make local</code> starts all three and the web
+app on 8100. The judge's agent card:</p>
+<pre class="json"><code>{
+    &quot;name&quot;: &quot;judge&quot;,
+    &quot;description&quot;: &quot;Evaluates research findings for completeness and accuracy.&quot;,
+    &quot;supportedInterfaces&quot;: [
+        {
+            &quot;url&quot;: &quot;http://localhost:8102/&quot;,
+            &quot;protocolBinding&quot;: &quot;JSONRPC&quot;
+        }
+    ],</code></pre>
+<hr />
+<h4 id="step-8--strands-with-a2a-1x">Step 8 — Strands With A2A 1.x</h4>
+<p>Released Strands 1.69.0 requires <code>a2a-sdk&lt;0.4.0</code>. The
+A2A 1.x migration is an open pull request, <a
+href="https://github.com/strands-agents/harness-sdk/pull/3923">strands-agents/harness-sdk#3923</a>.
+<code>make install</code> builds it from its head commit with a version
+stamp, and with <code>--no-deps</code> because Strands pins
+<code>watchdog&lt;7</code>:</p>
+<pre class="bash"><code>SETUPTOOLS_SCM_PRETEND_VERSION=1.67.0+pr3923.cf4a4aa python3 -m pip install --no-deps \
+  &quot;strands-agents @ git+https://github.com/waitasecant/harness-sdk@cf4a4aa54f3a4104ef9a230bbf26c191425128bf#subdirectory=strands-py&quot;</code></pre>
+<p>The commit contains release 1.67.0. <code>requirements.txt</code>
+lists the rest of Strands' requirements.</p>
+<hr />
+<h4 id="step-9--the-loop-as-a-strands-graph">Step 9 — The Loop as a
+Strands Graph</h4>
+<p>ADK runs the loop as a <code>SequentialAgent</code> over a
+<code>LoopAgent</code> of researcher, judge and an escalation checker.
+In Strands it is one <code>Graph</code> of three remote agents with
+conditional edges:</p>
+<pre class="python"><code>def build_graph():
+    make = local if os.environ.get(&quot;AGENTS&quot;, &quot;a2a&quot;) == &quot;local&quot; else remote
+    b = GraphBuilder()
+    for name in PORTS:
+        b.add_node(make(name), name)
+    b.add_edge(&quot;researcher&quot;, &quot;judge&quot;, condition=researched)
+    b.add_edge(&quot;judge&quot;, &quot;researcher&quot;, condition=failed)
+    b.add_edge(&quot;judge&quot;, &quot;content_builder&quot;, condition=passed)
+    b.add_edge(&quot;researcher&quot;, &quot;content_builder&quot;, condition=passed)
+    b.set_entry_point(&quot;researcher&quot;)
+    b.set_max_node_executions(2 * MAX_ROUNDS + 1)
+    b.reset_on_revisit(True)
+    return b.build()</code></pre>
+<p><code>failed</code> loops back only while fewer than three judge runs
+have happened, so the graph ends cleanly after the third fail, as ADK's
+<code>max_iterations=3</code> does. The second edge into the content
+builder hands it the research itself. Each remote node is an
+<code>A2AAgent</code> with a 900-second HTTP timeout.
+<code>AGENTS=local</code> builds the same three agents in one process,
+with no A2A.</p>
+<hr />
+<h4 id="step-10--a-run-in-the-terminal">Step 10 — A Run in the
+Terminal</h4>
+<p>With the server and agents up:</p>
+<pre class="plaintext"><code>$ make run TOPIC=&quot;History of coffee&quot;
+cd agents &amp;&amp; python3 orchestrator.py History of coffee
+status=Status.COMPLETED total_s=124.4 order=[&#39;researcher&#39;, &#39;judge&#39;, &#39;content_builder&#39;]
+  researcher         39.2 s
+  judge              16.1 s  round=1 verdict=pass reply=&#39;{&quot;status&quot;:&quot;pass&quot;,&quot;feedback&quot;:&quot;The provided research summary is comprehensive, well-structured, and covers the essential c&#39;
+  content_builder    68.8 s
+ 
+# The Global Journey of Coffee: From Ethiopian Origins to Specialty Brews
+ 
+## Table of Contents</code></pre>
+<p>One search, one pass, then the course.</p>
+<hr />
+<h4 id="step-11--the-fail-path">Step 11 — The Fail Path</h4>
+<p><code>tests/fail_judge.py</code> is a judge that fails everything,
+served on 8112. <code>make test-fail-a2a</code> points the orchestrator
+at it:</p>
+<pre class="plaintext"><code>$ make test-fail-a2a
+status=Status.COMPLETED total_s=84.4 order=[&#39;researcher&#39;, &#39;judge&#39;, &#39;researcher&#39;, &#39;judge&#39;, &#39;researcher&#39;, &#39;judge&#39;]
+  researcher         35.9 s
+  judge               8.1 s  round=1 verdict=fail reply=&#39;{&quot;status&quot;: &quot;fail&quot;, &quot;feedback&quot;: &quot;Add more detail on the rules.&quot;}&#39;
+  researcher         14.2 s
+  judge               4.3 s  round=2 verdict=fail reply=&#39;```json\n{\n&quot;status&quot;: &quot;fail&quot;,\n&quot;feedback&quot;: &quot;Add more detail on the rules.&quot;\n}\n```&#39;
+  researcher         17.0 s
+  judge               4.6 s  round=3 verdict=fail reply=&#39;{&quot;status&quot;: &quot;fail&quot;, &quot;feedback&quot;: &quot;Add more detail on the rules.&quot;}&#39;
+ 
+(no course: the judge never passed the research)</code></pre>
+<p>Three rounds, then a clean stop with no course. The verdict reader
+takes the JSON out of a fenced block as well.</p>
+<hr />
+<h4 id="step-12--the-web-ui">Step 12 — The Web UI</h4>
+<p>The ADK codelab's frontend runs unchanged. <code>app/main.py</code>
+runs the Strands graph and turns its node start and stop events into the
+same progress and result lines the frontend reads. On
+http://localhost:8100, "Create a course about the history of the
+bicycle" produced this course page:</p>
+<p><img
+src="https://raw.githubusercontent.com/xbill9/strands-multi-agent-loop-gemma4-local/main/docs/ui-bicycle-course.jpg"
+alt="The course page in the web UI: a table of contents of seven modules on the left and the course title on the right" /></p>
+<hr />
+<h4 id="step-13--ten-runs">Step 13 — Ten Runs</h4>
+<p><code>eval/run_batch.py</code> runs five topics twice each over A2A
+and writes one JSON line per run; <code>eval/summary.py</code> counts
+them:</p>
+<pre class="plaintext"><code>$ python3 eval/summary.py
+runs: 10  env: a2a-sdk 1.3.1, openai 3.58.0, strands-agents 1.67.0+pr3923.cf4a4aa
+course written: 8 of 10
+remote failures: 0 of 10
+rounds per run: {1: 3, 2: 2, 3: 5}
+passed in round 1: 3 of 10
+judge replies with a JSON verdict: 21 of 22
+verdicts: pass 8 of 22, fail 14 of 22, error 0 of 22
+researcher calls: 22, web_search calls: 17, runs with no search: 1
+course has one H1 first: 8 of 8
+course H2 sections: min 3, max 7
+course characters: min 4692, median 5242.5, max 6647
+total s per run: min 101.7, median 244.8, max 391.7
+researcher s per call: n 22, min 16.4, median 41.3, max 144.9
+judge s per call: n 22, min 8.9, median 26.9, max 54.8
+content_builder s per call: n 8, min 51.2, median 57.9, max 86.7
+total s, one-round runs with a course: n 3, median 108.6</code></pre>
+<p>Per topic:</p>
+<p><img
+src="https://raw.githubusercontent.com/xbill9/strands-multi-agent-loop-gemma4-local/main/docs/medium/img/devto-strands-multi-agent-loop-gemma4-local-table-1.png"
+alt="Table: Topic, Run 1, Run 2" /></p>
+<p>A run that passes on the first round takes a median of 108.6 seconds;
+each extra round adds a researcher and a judge call.</p>
+<hr />
+<h4 id="step-14--where-it-stops">Step 14 — Where It Stops</h4>
+<p>Both bicycle runs ended with no course. The judge's feedback in the
+second run praises the research in the same reply that fails it:</p>
+<pre class="plaintext"><code>{&quot;status&quot;:&quot;fail&quot;,&quot;feedback&quot;:&quot;The proposed course outline is excellent. It demonstrates a high level of rigor by moving beyond simple chronological narrative and explicitly identifying where primary source data (patents, technical specifications) and comparative historical analysis are critically nee</code></pre>
+<p>The researcher in that run searched five times, the last two with the
+same query,
+<code>'patent drawings 1880s bicycle safety bicycle diamond frame'</code>.
+In the first bicycle run it made no search. The judge's bar on this
+topic is one E2B could not meet in three rounds.</p>
+<hr />
+<h4 id="mag_right-tip-count-each-agents-work-from-outside-it">🔎 Tip:
+Count Each Agent's Work From Outside It</h4>
+<p>Over A2A the orchestrator sees each agent's reply, but the
+researcher's tool calls stay inside the researcher. The researcher logs
+one line per search:</p>
+<pre class="plaintext"><code>INFO:researcher:web_search query=&#39;history of coffee&#39; pages=4 secs=0.5</code></pre>
+<p>The runs are sequential, so <code>run_batch.py</code> takes the new
+log lines after each run as that run's searches, and reads rounds and
+verdicts from the graph's node events. Every count in Step 13 comes from
+<code>summary.py</code>.</p>
+<hr />
+<h4 id="mag_right-tip-run-it-beside-the-other-course-creators">🔎 Tip:
+Run It Beside the Other Course Creators</h4>
+<p>The ADK version and its other ports use ports 8000 to 8004. This one
+uses 8100 for the web app, 8101 to 8103 for the agents and 8112 for the
+stand-in judge, so both can run on one machine. The model server is the
+only shared resource.</p>
+<hr />
+<h4 id="compare-and-contrast">Compare and Contrast</h4>
+<p>The same four-agent course creator, three ways:</p>
+<p><img
+src="https://raw.githubusercontent.com/xbill9/strands-multi-agent-loop-gemma4-local/main/docs/medium/img/devto-strands-multi-agent-loop-gemma4-local-table-2.png"
+alt="Table: ADK codelab, Strands on Bedrock, Strands on a laptop" /></p>
+<ul>
+<li><strong>Strands on a laptop.</strong> 🟢 Runs with no account, no
+key and no GPU. 🟢 The ADK prompts and frontend carry over unchanged. ⚠️
+A course takes minutes. ❌ One topic in five never passed the
+judge.</li>
+</ul>
+<hr />
+<h4 id="so-which-one">So, Which One?</h4>
+<p>For learning how the loop works, this one: every agent, every A2A
+call and the model are on the machine in front of you, and
+<code>make test-fail-a2a</code> shows the loop's three-round limit in
+84.4 seconds. For courses on a deadline, the hosted versions keep the
+same agents and swap in a larger model; their speed and pass rate were
+not measured here.</p>
+<hr />
+<h4 id="summary">Summary</h4>
+<p>The goal of this article was to run the ADK multi-agent course
+creator on Strands Agents against Gemma 4 E2B on a laptop CPU. The key
+to the solution was Strands' <code>A2AServer</code> and
+<code>A2AAgent</code> on the A2A 1.x pull request, a Strands
+<code>Graph</code> with a three-round limit on its fail edge, and a
+structured-output attempt limit on the judge. The results were:</p>
+<ul>
+<li>🟢 8 of 10 runs wrote a course; every course starts with one
+<code>#</code> title and has 3 to 7 <code>##</code> sections.</li>
+<li>🟢 No A2A call failed in the ten runs.</li>
+<li>🟢 The judge sent research back in 14 of 22 verdicts, and the
+researcher's next searches followed its feedback.</li>
+<li>❌ "History of the bicycle" failed three rounds in both runs.</li>
+<li>⚠️ 21 of 22 judge replies were JSON; the attempt limit keeps the
+other one from failing the call.</li>
+<li>⚠️ A median of 244.8 seconds per run; 108.6 for a run that passes
+the first round.</li>
+</ul>
+<p>Scope: one Lenovo Yoga 9 with an i7-1360P and no GPU, llama.cpp
+<code>fc07d781e</code> built for the CPU, Gemma 4 E2B exact Q4_0 GGUF,
+thinking off, Gemma 4's sampling settings, one request at a time.
+Strands Agents <code>1.67.0+pr3923.cf4a4aa</code>, a2a-sdk 1.3.1, Python
+3.14.7, on 2026-12-13. Five topics, two sampled runs each; ten runs is
+enough to show where the loop goes and too few to rank topics. The
+researcher searches English Wikipedia's lead sections only. The rig runs
+on the laptop only; there is no hosted deployment.</p>
+<p>The strategy for running the ADK multi-agent loop on Strands Agents
+with a local Gemma 4 was validated with an incremental step by step
+approach.</p>
+<hr />
+<h4 id="references">References</h4>
+<ul>
+<li><a
+href="https://github.com/xbill9/strands-multi-agent-loop-gemma4-local">strands-multi-agent-loop-gemma4-local
+on GitHub</a></li>
+<li><a
+href="https://github.com/xbill9/multi-agent-loop">multi-agent-loop: the
+ADK codelab and its code</a></li>
+<li><a
+href="https://github.com/xbill9/strands-bedrock-research-loop">strands-bedrock-research-loop:
+the same port on Amazon Bedrock</a></li>
+<li><a
+href="https://github.com/xbill9/strands-hello-world-gemma4-local">strands-hello-world-gemma4-local:
+Strands on Gemma 4 from a 4 GB GPU</a></li>
+<li><a href="https://github.com/strands-agents/sdk-python">Strands
+Agents SDK for Python</a></li>
+<li><a
+href="https://github.com/strands-agents/harness-sdk/pull/3923">The A2A
+1.x migration pull request for Strands</a></li>
+<li><a
+href="https://huggingface.co/xbill9/gemma-4-E2B-it-qat-q4_0-exact-gguf">Exact
+Q4_0 Gemma 4 E2B GGUF on Hugging Face</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></li>
+<li><a href="https://www.mediawiki.org/wiki/API:Main_page">MediaWiki
+Action API</a></li>
+</ul>
+<p>Hope you enjoyed it!</p>
+</body>
+</html>
